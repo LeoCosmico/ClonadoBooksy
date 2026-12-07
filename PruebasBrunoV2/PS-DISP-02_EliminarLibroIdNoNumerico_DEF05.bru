@@ -1,0 +1,20 @@
+meta {
+  name: PS-DISP-02_EliminarLibroIdNoNumerico_DEF05
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/books/Delete?id=abc_invalido
+  body: none
+  auth: none
+}
+
+tests {
+  test("Validación de entrada DEF-05: ID alfanumérico debe devolver 400 Bad Request, no 500", function() {
+    expect(res.getStatus()).to.equal(400);
+  });
+  test("Sin fuga de traza de excepción FormatException", function() {
+    expect(JSON.stringify(res.getBody())).to.not.include("FormatException");
+  });
+}

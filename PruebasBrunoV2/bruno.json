@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "Booksy UCAB SQA V2",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"]
+}

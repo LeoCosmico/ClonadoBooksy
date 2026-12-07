@@ -1,0 +1,34 @@
+meta {
+  name: PI-H02-01_LoginInexistente_SinStackTrace_DEF03
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/buyer/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "usuario.inexistente.sqa@est.ucab.edu.ve",
+    "password": "CualquierClave"
+  }
+}
+
+tests {
+  test("Debe responder 401 Unauthorized en lugar de 500 (H-02)", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+  test("Fiabilidad DEF-03: No debe exponer StackTrace ni rutas internas", function() {
+    const rawBody = JSON.stringify(res.getBody());
+    expect(rawBody).to.not.include("at backend.");
+    expect(rawBody).to.not.include("StackTrace");
+    expect(rawBody).to.not.include(".cs:line");
+  });
+}

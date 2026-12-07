@@ -1,0 +1,29 @@
+meta {
+  name: PI-H05-01_AnularCompraPorCodigo_EF05
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/buyer/delete-purchase
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "buyerEmail": "{{testBuyerEmail}}",
+    "bookId": {{targetBookId}},
+    "codigoDeCompra": 2
+  }
+}
+
+tests {
+  test("Anulación exitosa debe retornar 200 o 204", function() {
+    expect([200, 204]).to.include(res.getStatus());
+  });
+}

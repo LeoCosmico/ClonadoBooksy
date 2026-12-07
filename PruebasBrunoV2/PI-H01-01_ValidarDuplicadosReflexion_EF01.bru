@@ -1,0 +1,33 @@
+meta {
+  name: PI-H01-01_ValidarDuplicadosReflexion_EF01
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/buyer/register
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Tester",
+    "lastName": "UCAB",
+    "email": "{{testBuyerEmail}}",
+    "age": 21,
+    "password": "Clave123"
+  }
+}
+
+tests {
+  test("ISO 25010 Integridad: No debe permitir registros duplicados (H-01)", function() {
+    // Si el sistema ya tiene el correo registrado, debe rechazar con 400 o 409
+    // Nota: En el build actual sin corregir (commit 2f24a03), este test FALLA devolviendo 200 por H-01
+    expect([400, 409]).to.include(res.getStatus());
+  });
+}

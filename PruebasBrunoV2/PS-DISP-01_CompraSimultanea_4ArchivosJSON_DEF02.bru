@@ -1,0 +1,33 @@
+meta {
+  name: PS-DISP-01_CompraSimultanea_4ArchivosJSON_DEF02
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/buyer/confirm-purchase
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "buyerEmail": "{{testBuyerEmail}}",
+    "bookId": {{targetBookId}}
+  }
+}
+
+tests {
+  test("Disponibilidad bajo concurrencia: Respuesta controlada sin colapso de I/O", function() {
+    expect([200, 404, 409]).to.include(res.getStatus());
+  });
+  test("No debe exponer bloqueo de archivo JSON (IOException)", function() {
+    const bodyStr = JSON.stringify(res.getBody());
+    expect(bodyStr).to.not.include("being used by another process");
+    expect(bodyStr).to.not.include("IOException");
+  });
+}
